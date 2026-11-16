@@ -29,14 +29,16 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
     private final DsaUserService userService;
     private final AIChatService aiChatService;
     private final Set<WebSocketSession> sessions = ConcurrentHashMap.newKeySet();
-    private final ExecutorService executorService = Executors.newFixedThreadPool(4);
+    private final ExecutorService executorService;
     public ChatWebSocketHandler(
             ChatMessageService chatMessageService,
             DsaUserService userService,
-            AIChatService aiChatService) {
+            AIChatService aiChatService,
+            ExecutorService executorService) {
         this.chatMessageService = chatMessageService;
         this.userService = userService;
         this.aiChatService = aiChatService;
+        this.executorService = executorService;
     }
     private String getUsername(WebSocketSession session) {
         return (String) session.getAttributes().get("username");
