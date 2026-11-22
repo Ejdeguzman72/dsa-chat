@@ -8,6 +8,7 @@ import com.dsa.chat.service.DsaUserService;
 import jakarta.annotation.PreDestroy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.TextMessage;
@@ -34,7 +35,7 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
             ChatMessageService chatMessageService,
             DsaUserService userService,
             AIChatService aiChatService,
-            ExecutorService executorService) {
+            @Qualifier("chatExecutor") ExecutorService executorService) {
         this.chatMessageService = chatMessageService;
         this.userService = userService;
         this.aiChatService = aiChatService;
