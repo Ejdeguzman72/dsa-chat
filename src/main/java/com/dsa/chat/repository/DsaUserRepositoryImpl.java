@@ -32,7 +32,7 @@ public class DsaUserRepositoryImpl implements DsaUserRepository {
             "INSERT INTO DSA_USER " +
                     "(USERNAME,PASSWORD,EMAIL,FIRSTNAME,LASTNAME,DESCRIPTION," +
                     "INTERESTS,ROLE_ID,CREATION_DATE,LAST_UPDATETIME) " +
-                    "VALUES(?,?,?,?,?,?,?,?,?)";
+                    "VALUES(?,?,?,?,?,?,?,?,?,?)";
     public static final String UPDATE_DSA_USER_INFO =
             "UPDATE DSA_USER SET " +
                     "USERNAME = ?, " +
