@@ -41,4 +41,15 @@ public class UriConstants {
     public static final String CREATE_ANNOUNCEMENT = "/announcements/create-announcement";
     public static final String UPDATE_ANNOUNCEMENT = "/announcements/update-announcement";
     public static final String DELETE_ANNOUNCEMENT = "/announcements/delete/id/{announcementId}";
+
+    // Direct Messages
+    public static final String DIRECT_MESSAGE_BASE_PATH = "/direct-messages";
+    public static final String SEND_DIRECT_MESSAGE = DIRECT_MESSAGE_BASE_PATH + "/send";
+    public static final String GET_DIRECT_MESSAGE_CONVERSATION = DIRECT_MESSAGE_BASE_PATH + "/conversation/{otherUserId}";
+    public static final String GET_UNREAD_DIRECT_MESSAGES = DIRECT_MESSAGE_BASE_PATH + "/unread";
+    public static final String GET_UNREAD_DIRECT_MESSAGE_COUNT = DIRECT_MESSAGE_BASE_PATH + "/unread/count";
+    public static final String MARK_DIRECT_MESSAGE_AS_READ = DIRECT_MESSAGE_BASE_PATH + "/{directMessageId}/read";
+    public static final String MARK_DIRECT_MESSAGE_CONVERSATION_AS_READ = DIRECT_MESSAGE_BASE_PATH + "/conversation/{otherUserId}/read";
+    public static final String DELETE_DIRECT_MESSAGE = DIRECT_MESSAGE_BASE_PATH + "/{directMessageId}";
+    public static final String GET_DIRECT_MESSAGE_CONVERSATIONS = DIRECT_MESSAGE_BASE_PATH + "/conversations";
 }

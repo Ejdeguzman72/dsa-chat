@@ -1,8 +1,8 @@
-
 package com.dsa.chat.config;
 
 import com.dsa.chat.domain.AppConstants;
 import com.dsa.chat.domain.UriConstants;
+import jakarta.servlet.DispatcherType;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -66,15 +66,21 @@ public class WebSecurityConfig {
                         corsConfigurationSource()
                 ))
                 .authorizeHttpRequests(auth -> auth
+
+                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+
                         .requestMatchers(
                                 UriConstants.AUTHORIZED_REQUESTS_PATH
                         ).permitAll()
+
+                        // DSA Users
                         .requestMatchers(HttpMethod.GET,UriConstants.GET_ALL_USERS).hasRole(AppConstants.DSA_ADMIN_ROLE)
                         .requestMatchers(HttpMethod.GET,UriConstants.GET_USER_BY_ID).hasAnyRole(AppConstants.DSA_ADMIN_ROLE,AppConstants.DSA_MODERATOR_ROLE,AppConstants.DSA_USER_ROLE)
                         .requestMatchers(HttpMethod.GET,UriConstants.GET_USER_BY_USERNAME).hasAnyRole(AppConstants.DSA_ADMIN_ROLE,AppConstants.DSA_MODERATOR_ROLE,AppConstants.DSA_USER_ROLE)
                         .requestMatchers(HttpMethod.PUT,UriConstants.UPDATE_DSA_USER_INFO).hasRole(AppConstants.DSA_ADMIN_ROLE)
                         .requestMatchers(HttpMethod.DELETE,UriConstants.DELETE_USER_BY_ID).hasRole(AppConstants.DSA_ADMIN_ROLE)
 
+                        // Chat Messages
                         .requestMatchers(HttpMethod.GET,UriConstants.GET_ALL_MESSAGES).hasAnyRole(AppConstants.DSA_ADMIN_ROLE,AppConstants.DSA_MODERATOR_ROLE,AppConstants.DSA_USER_ROLE)
                         .requestMatchers(HttpMethod.GET,UriConstants.GET_MESSAGES_BY_USER).hasRole(AppConstants.DSA_ADMIN_ROLE)
                         .requestMatchers(HttpMethod.GET,UriConstants.GET_MESSAGE_BY_ID).hasAnyRole(AppConstants.DSA_ADMIN_ROLE,AppConstants.DSA_MODERATOR_ROLE,AppConstants.DSA_USER_ROLE)
@@ -82,6 +88,19 @@ public class WebSecurityConfig {
                         .requestMatchers(HttpMethod.PUT,UriConstants.UPDATE_MESSAGE_INFO).hasAnyRole(AppConstants.DSA_ADMIN_ROLE,AppConstants.DSA_MODERATOR_ROLE,AppConstants.DSA_USER_ROLE)
                         .requestMatchers(HttpMethod.DELETE,UriConstants.DELETE_MESSAGE).hasRole(AppConstants.DSA_ADMIN_ROLE)
 
+                        // Direct Messages
+                        .requestMatchers(HttpMethod.POST,UriConstants.SEND_DIRECT_MESSAGE).hasAnyRole(AppConstants.DSA_ADMIN_ROLE,AppConstants.DSA_MODERATOR_ROLE,AppConstants.DSA_USER_ROLE)
+                        .requestMatchers(HttpMethod.GET,UriConstants.GET_DIRECT_MESSAGE_CONVERSATIONS).hasAnyRole(AppConstants.DSA_ADMIN_ROLE,AppConstants.DSA_MODERATOR_ROLE,AppConstants.DSA_USER_ROLE)
+                        .requestMatchers(HttpMethod.GET,UriConstants.GET_DIRECT_MESSAGE_CONVERSATION).hasAnyRole(AppConstants.DSA_ADMIN_ROLE,AppConstants.DSA_MODERATOR_ROLE,AppConstants.DSA_USER_ROLE)
+                        .requestMatchers(HttpMethod.GET,UriConstants.GET_UNREAD_DIRECT_MESSAGES).hasAnyRole(AppConstants.DSA_ADMIN_ROLE,AppConstants.DSA_MODERATOR_ROLE,AppConstants.DSA_USER_ROLE)
+                        .requestMatchers(HttpMethod.GET,UriConstants.GET_UNREAD_DIRECT_MESSAGE_COUNT).hasAnyRole(AppConstants.DSA_ADMIN_ROLE,AppConstants.DSA_MODERATOR_ROLE,AppConstants.DSA_USER_ROLE)
+                        .requestMatchers(HttpMethod.PATCH,UriConstants.MARK_DIRECT_MESSAGE_AS_READ).hasAnyRole(AppConstants.DSA_ADMIN_ROLE,AppConstants.DSA_MODERATOR_ROLE,AppConstants.DSA_USER_ROLE)
+                        .requestMatchers(HttpMethod.PATCH,UriConstants.MARK_DIRECT_MESSAGE_CONVERSATION_AS_READ).hasAnyRole(AppConstants.DSA_ADMIN_ROLE,AppConstants.DSA_MODERATOR_ROLE,AppConstants.DSA_USER_ROLE)
+                        .requestMatchers(HttpMethod.DELETE,UriConstants.DELETE_DIRECT_MESSAGE).hasAnyRole(AppConstants.DSA_ADMIN_ROLE,AppConstants.DSA_MODERATOR_ROLE,AppConstants.DSA_USER_ROLE)
+
+                        .requestMatchers(UriConstants.DIRECT_MESSAGE_BASE_PATH + "/**").denyAll()
+
+                        // Events
                         .requestMatchers(HttpMethod.GET,UriConstants.GET_ALL_EVENTS).hasAnyRole(AppConstants.DSA_ADMIN_ROLE,AppConstants.DSA_MODERATOR_ROLE,AppConstants.DSA_USER_ROLE)
                         .requestMatchers(HttpMethod.GET,UriConstants.GET_PAST_EVENTS).hasAnyRole(AppConstants.DSA_ADMIN_ROLE,AppConstants.DSA_MODERATOR_ROLE,AppConstants.DSA_USER_ROLE)
                         .requestMatchers(HttpMethod.GET,UriConstants.GET_UPCOMING_EVENTS).hasAnyRole(AppConstants.DSA_ADMIN_ROLE,AppConstants.DSA_MODERATOR_ROLE,AppConstants.DSA_USER_ROLE)
@@ -91,14 +110,17 @@ public class WebSecurityConfig {
                         .requestMatchers(HttpMethod.PUT,UriConstants.UPDATE_EVENT_INFO).hasAnyRole(AppConstants.DSA_ADMIN_ROLE,AppConstants.DSA_MODERATOR_ROLE)
                         .requestMatchers(HttpMethod.DELETE,UriConstants.DELETE_EVENT_INFO).hasAnyRole(AppConstants.DSA_ADMIN_ROLE,AppConstants.DSA_MODERATOR_ROLE)
 
+                        // Announcements
                         .requestMatchers(HttpMethod.GET,UriConstants.GET_ALL_ANNOUNCEMENTS).hasAnyRole(AppConstants.DSA_ADMIN_ROLE,AppConstants.DSA_MODERATOR_ROLE,AppConstants.DSA_USER_ROLE)
                         .requestMatchers(HttpMethod.POST,UriConstants.CREATE_ANNOUNCEMENT).hasAnyRole(AppConstants.DSA_ADMIN_ROLE,AppConstants.DSA_MODERATOR_ROLE)
                         .requestMatchers(HttpMethod.PUT,UriConstants.UPDATE_ANNOUNCEMENT).hasAnyRole(AppConstants.DSA_ADMIN_ROLE,AppConstants.DSA_MODERATOR_ROLE)
                         .requestMatchers(HttpMethod.DELETE,UriConstants.DELETE_ANNOUNCEMENT).hasAnyRole(AppConstants.DSA_ADMIN_ROLE,AppConstants.DSA_MODERATOR_ROLE)
 
+                        // Event Attendance
                         .requestMatchers(HttpMethod.GET,UriConstants.RETRIEVE_ATTENDEES_BY_EVENT).hasAnyRole(AppConstants.DSA_ADMIN_ROLE,AppConstants.DSA_MODERATOR_ROLE,AppConstants.DSA_USER_ROLE)
                         .requestMatchers(HttpMethod.POST,UriConstants.SAVE_ATTENDANCE).hasAnyRole(AppConstants.DSA_ADMIN_ROLE,AppConstants.DSA_MODERATOR_ROLE,AppConstants.DSA_USER_ROLE)
                         .requestMatchers(HttpMethod.PUT,UriConstants.UPDATE_ATTENDANCE).hasAnyRole(AppConstants.DSA_ADMIN_ROLE,AppConstants.DSA_MODERATOR_ROLE,AppConstants.DSA_USER_ROLE)
+
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(session -> session
@@ -121,7 +143,7 @@ public class WebSecurityConfig {
         configuration.addAllowedOriginPattern("*");
 
         configuration.setAllowedMethods(
-                Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS")
+                Arrays.asList("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
         );
 
         configuration.setAllowedHeaders(
@@ -129,6 +151,7 @@ public class WebSecurityConfig {
         );
 
         configuration.setAllowCredentials(true);
+
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", configuration);
 
