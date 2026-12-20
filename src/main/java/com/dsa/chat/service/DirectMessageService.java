@@ -165,6 +165,24 @@ public class DirectMessageService {
         return affectedRows > 0;
     }
 
+    @Transactional(readOnly = true)
+    public DirectMessageConversationListResponse retrieveConversations(long userId) {
+
+        DirectMessageConversationListResponse response =
+                new DirectMessageConversationListResponse();
+
+        if (!validateUserId(userId)) {
+            throw new IllegalArgumentException("User does not exist");
+        }
+
+        List<DirectMessageConversation> conversationList =
+                directMessageRepository.retrieveConversations(userId);
+
+        response.setList(conversationList);
+
+        return response;
+    }
+
     public boolean validateUserId(long userId) {
 
         if (userId <= 0) {

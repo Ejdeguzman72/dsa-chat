@@ -110,4 +110,13 @@ public class DirectMessageController {
 
         return user.getUserId();
     }
+
+    @GetMapping(UriConstants.GET_DIRECT_MESSAGE_CONVERSATIONS)
+    public DirectMessageConversationListResponse retrieveConversations(
+            Authentication authentication) {
+
+        long userId = retrieveAuthenticatedUserId(authentication);
+
+        return directMessageService.retrieveConversations(userId);
+    }
 }

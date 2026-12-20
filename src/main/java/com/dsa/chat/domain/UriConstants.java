@@ -51,4 +51,5 @@ public class UriConstants {
     public static final String MARK_DIRECT_MESSAGE_AS_READ = DIRECT_MESSAGE_BASE_PATH + "/{directMessageId}/read";
     public static final String MARK_DIRECT_MESSAGE_CONVERSATION_AS_READ = DIRECT_MESSAGE_BASE_PATH + "/conversation/{otherUserId}/read";
     public static final String DELETE_DIRECT_MESSAGE = DIRECT_MESSAGE_BASE_PATH + "/{directMessageId}";
+    public static final String GET_DIRECT_MESSAGE_CONVERSATIONS = DIRECT_MESSAGE_BASE_PATH + "/conversations";
 }
