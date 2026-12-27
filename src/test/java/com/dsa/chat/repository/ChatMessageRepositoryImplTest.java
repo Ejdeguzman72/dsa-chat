@@ -1,8 +1,6 @@
 package com.dsa.chat.repository;
 
-import com.dsa.chat.domain.ChatMessageMapper;
-import com.dsa.chat.domain.ChatMessage;
-import com.dsa.chat.domain.DsaUser;
+import com.dsa.chat.domain.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -24,10 +22,12 @@ public class ChatMessageRepositoryImplTest {
     private JdbcTemplate jdbcTemplate;
     @Mock
     private ChatMessageMapper chatMessageMapper;
+    @Mock
+    private ChatMessageDTOMapper chatMessageDtoMapper;
     @InjectMocks
     private ChatMessageRepositoryImpl chatMessageRepository;
     @Test
-    public void retrieveAllUsersTest() {
+    public void retrieveAllMessageTest() {
         List<ChatMessage> expected = new ArrayList<>();
         ChatMessage chatMessage = new ChatMessage();
         expected.add(chatMessage);
@@ -39,7 +39,20 @@ public class ChatMessageRepositoryImplTest {
         assertEquals(expected,result);
     }
     @Test
-    public void getAllChatMessagesByUserTest() {
+    public void retrieveChatMessageListDtoListTest() {
+        List<ChatMessageDTO> expected = new ArrayList<>();
+        ChatMessageDTO chatMessage = new ChatMessageDTO();
+        expected.add(chatMessage);
+
+        when(jdbcTemplate.query(anyString(),eq(chatMessageDtoMapper))).thenReturn(expected);
+
+        List<ChatMessageDTO> result = chatMessageRepository.retrieveChatMessageDtoList();
+
+        assertEquals(expected,result);
+    }
+
+    @Test
+    public void retrieveAllMessagesByUserIdTest() {
         List<ChatMessage> expected = new ArrayList<>();
         ChatMessage chatMessage = new ChatMessage();
         chatMessage.setChatMessageId(1);
@@ -122,7 +135,7 @@ public class ChatMessageRepositoryImplTest {
     }
 
     @Test
-    public void deleteDsaUserTestTest() {
+    public void deleteChatMessageTest() {
         long chatMessageId = 5000L;
 
         when(jdbcTemplate.update(anyString(),eq(chatMessageId))).thenReturn(1);
